@@ -4,7 +4,6 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 let mongoose = require('mongoose')
-
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
@@ -24,14 +23,6 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api/v1/products', require('./routes/products'));
 app.use('/api/v1/categories', require('./routes/categories'));
-
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C3');
-mongoose.connection.on('connected',()=>{
-  console.log("connected");
-})
-mongoose.connection.on('disconnected',()=>{
-  console.log("disconnected");
-})
 
 
 // catch 404 and forward to error handler
